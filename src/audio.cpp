@@ -4,14 +4,15 @@
 
 void Audio::begin() {
     if (!kAudioEnabled) return;
-    M5Cardputer.Speaker.setVolume(128);
+    M5Cardputer.Speaker.begin();
+    M5Cardputer.Speaker.setVolume(255);
 }
 
 void Audio::playTone(uint16_t freq, uint32_t ms) {
     if (!kAudioEnabled) return;
-    M5Cardputer.Speaker.tone(freq, ms);
-    delay(ms);
-    M5Cardputer.Speaker.stop();
+    // Cardputer ADV (ES8311) 对中高音更清晰；非阻塞，避免卡住主循环
+    const float toneHz = static_cast<float>(freq) * 4.0f;
+    M5Cardputer.Speaker.tone(toneHz, ms, 0, false);
 }
 
 void Audio::playFeed() { playTone(880, 80); }

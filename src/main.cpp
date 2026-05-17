@@ -23,8 +23,9 @@ void setup() {
     auto cfg = M5.config();
     M5Cardputer.begin(cfg, true);
     gRenderer.begin();
-    gAudio.begin();
     gPet.reset();
+    gRenderer.invalidate();
+    gAudio.begin();
     gSim.begin(&gPet, &gAudio);
     gInput.begin(&gPet, &gAudio);
     randomSeed(esp_random());

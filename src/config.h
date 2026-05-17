@@ -4,7 +4,7 @@
 
 // Timing
 static constexpr uint32_t kSimTickMs = 1000;
-static constexpr uint32_t kDrawIntervalMs = 250;
+static constexpr uint32_t kDrawIntervalMs = 200;
 static constexpr uint32_t kActionCooldownMs = 400;
 static constexpr uint32_t kActionFlashMs = 800;
 static constexpr uint32_t kMessageDurationMs = 2500;
